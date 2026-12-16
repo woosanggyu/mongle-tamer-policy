@@ -3,4 +3,5 @@ h1{font-size:1.6em;margin:.2em 0}h2{font-size:1.25em;margin-top:2em;border-botto
 ol{background:#fff;border:2px solid #c9a96e;border-radius:12px;padding:12px 18px 12px 38px}ol li{margin:.4em 0;font-weight:600}
 .table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95em}th,td{border:1px solid #e0cfae;padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#f4e7cc}a{color:#7a4b12}hr{border:0;border-top:1px dashed #d8c39c;margin:3em 0}
+.langs{font-size:.95em;margin:0 0 1em;color:#7a6a55}.langs b{color:#2b2118}
 code,pre{font-family:ui-monospace,Menlo,monospace;background:#f4e7cc;border-radius:4px}code{padding:0 .3em}pre{padding:10px 12px;overflow-x:auto}
