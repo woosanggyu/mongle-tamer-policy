@@ -32,6 +32,7 @@
 <tr><td>구매 기록(스토어 거래 번호, 상품, 시각, 상태)</td><td>거래한 날부터 5년. 계정과의 연결은 끊고 보관합니다</td><td>「전자상거래 등에서의 소비자보호에 관한 법률」의 대금 결제 기록 보관 의무</td></tr>
 <tr><td>광고 거래 번호</td><td>계정과 연결되지 않은 번호만 남깁니다</td><td>같은 광고 보상을 두 번 주지 않기 위해</td></tr>
 <tr><td>내가 신고한 기록</td><td>누가 신고했는지는 지우고, 신고 내용만 신고받은 사람의 계정이 지워질 때까지</td><td>운영 정책 위반 처리</td></tr>
+<tr><td>직접 쓴 길드 이름 · 소개 · 공지</td><td>그 길드에 남습니다</td><td>남은 길드원이 길드를 계속 쓰기 때문</td></tr>
 <tr><td>이용 통계(Firebase)</td><td>계정 ID · 닉네임 없이 남은 통계로, Google 애널리틱스의 데이터 보관 설정에 따라 지워집니다</td><td>게임 개선</td></tr>
 <tr><td>서버 기록(IP 주소)과 백업</td><td>서버 운영사(Supabase)의 기록 · 백업 보관 정책에 따라 지워집니다</td><td>보안, 장애 확인</td></tr>
 <tr><td>삭제를 요청한 메일</td><td>처리를 마치면 지웁니다</td><td>요청 처리</td></tr>
@@ -70,6 +71,8 @@
 <li><b>Ad transaction IDs</b>: kept without any link to your account, to prevent duplicate ad rewards.
 </li>
 <li><b>Reports you filed</b>: your identity as the reporter is removed; the report content stays until the reported account is deleted.
+</li>
+<li><b>Guild names, intros, and notices you wrote</b>: these stay with the guild because its remaining members still use it.
 </li>
 <li><b>Usage statistics (Firebase)</b>: contain no account ID or nickname and expire under Google Analytics&#x27; data retention settings.
 </li>
