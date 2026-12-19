@@ -4,7 +4,7 @@
 <h1>몽글 테이머 확률 정보</h1>
 <p>한우스튜디오(이하 «개발자»)은 모바일 게임 «몽글 테이머»(이하 «게임»)에서 확률이 붙은 아이템과 기능의 확률을 아래와 같이 알립니다.</p>
 <ul>
-<li>게임에는 확률형 아이템이 있습니다. 유료 재화(젬)로 뽑는 뽑기 다섯 가지(별빛 소환 · 달빛 소환 · 햇빛 소환 · 옷장 뽑기 · 보급 상자, 9항), 젬으로 사는 랜덤 상자 두 가지(변덕의 주사위 상자 · 재능의 돌 상자)와 장비 상자(12항)가 있고, 몬스터를 잡는 마취탄은 쏠 때마다 확률로 성공과 실패가 정해지며 일부 마취탄은 젬이나 현금 상품(스타터 패키지 · 월간 멤버십)으로 얻을 수 있습니다.
+<li>게임에는 확률형 아이템이 있습니다. 유료 재화(젬)로 뽑는 뽑기 <span data-live="gacha.kinds">다섯 가지(별빛 소환 · 달빛 소환 · 햇빛 소환 · 옷장 뽑기 · 보급 상자, 9항)</span>, 젬으로 사는 랜덤 상자 두 가지(변덕의 주사위 상자 · 재능의 돌 상자)와 장비 상자(12항)가 있고, 몬스터를 잡는 마취탄은 쏠 때마다 확률로 성공과 실패가 정해지며 일부 마취탄은 젬이나 현금 상품(스타터 패키지 · 월간 멤버십)으로 얻을 수 있습니다.
 </li>
 <li>뽑기 · 랜덤 상자 · 장비 상자 · 포획 · 보스 포획은 서버가 무작위로 판정합니다. 사냥 중에 포획 가능 개체나 이벤트 몬스터가 나오는지는 앱이 무작위로 판정합니다.
 </li>
@@ -14,9 +14,10 @@
 <p>시행일: 2026년 12월 12일<br>
 최종 수정: 2026년 12월 18일<br>
 기준 버전: 1.0 (첫 출시 판)</p>
+<p><span data-live="asof" data-built="2026년 12월 19일 20:44">아래 확률은 2026년 12월 19일 20:44(한국 시각)의 서버 값입니다. 페이지를 열면 서버의 지금 값을 읽어 바꿔 보입니다.</span></p>
 <h2>1. 포획 확률</h2>
 <p>마취탄을 한 발 쏠 때 포획에 성공할 확률은 아래 식으로 정합니다.</p>
-<pre><code>P = clamp(D × R × H, 1%, 95%)</code></pre>
+<div data-live="cap.formula"><pre><code>P = clamp(D × R × H, 1%, 95%)</code></pre></div>
 <ul>
 <li><b>D</b>: 마취탄 기본 확률(2항)
 </li>
@@ -24,7 +25,7 @@
 </li>
 <li><b>H</b>: 대상의 HP 보정(4항)
 </li>
-<li>계산한 값이 1%보다 작으면 1%, 95%보다 크면 95%가 됩니다.
+<li>계산한 값이 <span data-live="cap.min">1%</span>보다 작으면 <span data-live="cap.min">1%</span>, <span data-live="cap.max">95%</span>보다 크면 <span data-live="cap.max">95%</span>가 됩니다.
 </li>
 </ul>
 <p>포획 화면은 탄마다 최종 확률(P)을 늘 보여 줍니다.</p>
@@ -38,10 +39,10 @@
 <h2>2. 마취탄의 기본 확률과 얻는 곳</h2>
 <div class="table"><table>
 <tr><th>마취탄</th><th>기본 확률 D</th><th>실패하면 대상이 받는 피해</th><th>얻는 곳</th><th>유료 재화로 사는가</th></tr>
-<tr><td>일반 마취탄</td><td>5%</td><td>최대 HP의 20%</td><td>제작소(골드 · 제작 재료), 방치 보상(2시간에 1개), 일일 무료 상자, 일일 임무, 출석, 던전(거인의 둥지), 방생 교환소(방생 토큰), 보상형 광고, 가이드 보상</td><td>아니요</td></tr>
-<tr><td>고급 마취탄</td><td>10%</td><td>최대 HP의 15%</td><td>젬 상점(단품 · 10개 묶음), 보급 상자(9항), 스타터 패키지(10개), 월간 멤버십(구독 중 매일 1개), 제작소(골드 · 제작 재료, 주 3개), 테이머 레벨업 보상, 주간 무료 상자, 일일 임무, 출석, 던전(거인의 둥지 7단계부터), 도감 보상, 방생 교환소(방생 토큰)</td><td>예(젬 · 현금)</td></tr>
-<tr><td>특급 마취탄</td><td>25%</td><td>최대 HP의 10%</td><td>월간 멤버십(산 날 1개), 보급 상자(9항), 도감 보상, 이벤트. 단품으로는 팔지 않습니다</td><td>예(젬 · 현금)</td></tr>
-<tr><td>보스 마취탄</td><td>12%</td><td>없음(6항)</td><td>젬 상점(단품), 보급 상자(9항), 스타터 패키지(1개), 운영 이벤트의 우편 · 쿠폰. 보스를 쓰러뜨려도 떨어지지 않습니다</td><td>예(젬 · 현금)</td></tr>
+<tr><td>일반 마취탄</td><td><span data-live="dart.tranq_basic">5%</span></td><td>최대 HP의 20%</td><td>제작소(골드 · 제작 재료), 방치 보상(2시간에 1개), 일일 무료 상자, 일일 임무, 출석, 던전(거인의 둥지), 방생 교환소(방생 토큰), 보상형 광고, 가이드 보상</td><td>아니요</td></tr>
+<tr><td>고급 마취탄</td><td><span data-live="dart.tranq_advanced">10%</span></td><td>최대 HP의 15%</td><td>젬 상점(단품 · 10개 묶음), 보급 상자(9항), 스타터 패키지(10개), 월간 멤버십(구독 중 매일 1개), 제작소(골드 · 제작 재료, 주 3개), 테이머 레벨업 보상, 주간 무료 상자, 일일 임무, 출석, 던전(거인의 둥지 7단계부터), 도감 보상, 방생 교환소(방생 토큰)</td><td>예(젬 · 현금)</td></tr>
+<tr><td>특급 마취탄</td><td><span data-live="dart.tranq_special">25%</span></td><td>최대 HP의 10%</td><td>월간 멤버십(산 날 1개), 보급 상자(9항), 도감 보상, 이벤트. 단품으로는 팔지 않습니다</td><td>예(젬 · 현금)</td></tr>
+<tr><td>보스 마취탄</td><td><span data-live="dart.tranq_boss">12%</span></td><td>없음(6항)</td><td>젬 상점(단품), 보급 상자(9항), 스타터 패키지(1개), 운영 이벤트의 우편 · 쿠폰. 보스를 쓰러뜨려도 떨어지지 않습니다</td><td>예(젬 · 현금)</td></tr>
 </table></div>
 <ul>
 <li>젬은 돈으로 사는 유료 재화이고, 테이머 레벨업 같은 플레이로도 얻습니다. 보급 상자는 젬으로 뽑습니다(9항).
@@ -53,15 +54,15 @@
 </ul>
 <h2>3. 등급 보정 R</h2>
 <p>포획할 대상의 종 등급에 따라 곱합니다. 종 등급은 포획 화면에 늘 보입니다.</p>
-<div class="table"><table>
+<div data-live="cap.rarity"><div class="table"><table>
 <tr><th>종 등급</th><th>일반</th><th>희귀</th><th>영웅</th><th>전설</th><th>특별</th></tr>
 <tr><td>R</td><td>×1.0</td><td>×0.6</td><td>×0.35</td><td>×0.15</td><td>×0.35</td></tr>
-</table></div>
+</table></div></div>
 <p><b>특별 등급(이벤트 몬스터)</b>: 이벤트 기간에만 사냥 중에 나오는 몬스터의 등급입니다.</p>
 <ul>
-<li><b>나올 확률</b>: 이벤트 기간에 사냥 중 웨이브마다 <b>0.3%</b>로 이벤트 몬스터 1마리가 그 웨이브의 포획 가능 개체로 나옵니다. 보스 웨이브에는 나오지 않습니다.
+<li><b>나올 확률</b>: 이벤트 기간에 사냥 중 웨이브마다 <b><span data-live="event.rate">0.3%</span></b>로 이벤트 몬스터 1마리가 그 웨이브의 포획 가능 개체로 나옵니다. 보스 웨이브에는 나오지 않습니다.
 </li>
-<li>한 번 나온 뒤 5분 동안과 가이드 첫 포획을 마치기 전에는 나오지 않습니다.
+<li>한 번 나온 뒤 <span data-live="event.gap">10초</span> 동안과 가이드 첫 포획을 마치기 전에는 나오지 않습니다.
 </li>
 <li>어떤 종이 나올지는 아직 도감에 없는 이벤트 종 가운데 같은 확률로 정합니다. 도감에 모두 있으면 그 이벤트의 모든 종 가운데 같은 확률로 정합니다.
 </li>
@@ -70,25 +71,25 @@
 </ul>
 <h2>4. HP 보정 H</h2>
 <p>대상의 남은 HP가 적을수록 확률이 오릅니다.</p>
-<pre><code>H = 1 + 4 × (1 − HP 비율)^4</code></pre>
-<p>HP가 많을 때는 거의 오르지 않고, 바닥에 가까워질수록 빠르게 올라 최대 5배가 됩니다.</p>
-<div class="table"><table>
+<div data-live="cap.hp_formula"><pre><code>H = 1 + 4 × (1 − HP 비율)^4</code></pre></div>
+<p>HP가 많을 때는 거의 오르지 않고, 바닥에 가까워질수록 빠르게 올라 최대 <span data-live="cap.hp_max">5배</span>가 됩니다.</p>
+<div data-live="cap.hp_table"><div class="table"><table>
 <tr><th>남은 HP</th><th>100%</th><th>50%</th><th>25%</th><th>10%</th><th>1%</th></tr>
 <tr><td>H</td><td>×1.0</td><td>×1.25</td><td>×2.27</td><td>×3.62</td><td>×4.84</td></tr>
-</table></div>
+</table></div></div>
 <h2>5. 예시</h2>
-<div class="table"><table>
+<div data-live="cap.examples"><div class="table"><table>
 <tr><th>상황</th><th>일반 마취탄</th><th>고급 마취탄</th><th>특급 마취탄</th></tr>
 <tr><td>일반 등급, HP 100%</td><td>5%</td><td>10%</td><td>25%</td></tr>
 <tr><td>일반 등급, HP 1%</td><td>24.2%</td><td>48.4%</td><td>95%(상한)</td></tr>
 <tr><td>희귀 등급, HP 25%</td><td>6.8%</td><td>13.6%</td><td>34.0%</td></tr>
 <tr><td>영웅 등급, HP 10%</td><td>6.3%</td><td>12.7%</td><td>31.7%</td></tr>
 <tr><td>전설 등급, HP 1%</td><td>3.6%</td><td>7.3%</td><td>18.2%</td></tr>
-</table></div>
+</table></div></div>
 <h2>6. 보스 포획과 보스 마취탄</h2>
 <p>보스는 사냥 중에 잡을 수 없습니다. 보스를 쓰러뜨린 뒤 보스 마취탄이 있으면 5초 동안 «보스 포획» 버튼이 나오고, 한 번만 쏠 수 있습니다.</p>
 <ul>
-<li><b>보스 포획 확률: 12%.</b> 등급 보정과 HP 보정이 없어 언제나 12%입니다.
+<li><b>보스 포획 확률: <span data-live="dart.tranq_boss">12%</span>.</b> 등급 보정과 HP 보정이 없어 언제나 <span data-live="dart.tranq_boss">12%</span>입니다.
 </li>
 <li>실패하면 보스 마취탄 1개를 쓰고 보스는 사라집니다. 보스 처치 보상은 포획과 상관없이 쓰러뜨릴 때 이미 받습니다.
 </li>
@@ -97,7 +98,7 @@
 </ul>
 <h2>7. 유인 향</h2>
 <ul>
-<li><b>효과</b>: 쓰면 30분 동안 포획 가능 개체가 나올 확률이 웨이브마다 <b>2% → 4%</b>로 2배가 됩니다.
+<li><b>효과</b>: 쓰면 30분 동안 포획 가능 개체가 나올 확률이 웨이브마다 <b><span data-live="lure.rates">2% → 4%</span></b>로 <span data-live="lure.mult">2배</span>가 됩니다.
 </li>
 <li><b>포획 가능 개체</b>: 사냥 중 웨이브마다 위 확률로 그 웨이브의 적 1마리가 잡을 수 있는 개체가 됩니다(웨이브마다 최대 1마리). 보스 웨이브에는 나오지 않습니다. 어떤 종이 나올지는 그 스테이지의 등장 비율을 따릅니다.
 </li>
@@ -107,7 +108,7 @@
 </li>
 <li>가이드 «G08»의 출현 확률(1항의 40%)과 보스 포획(6항)도 바꾸지 않습니다.
 </li>
-<li><b>이어 쓰기</b>: 켜져 있을 때 하나 더 쓰면 남은 시간에 30분이 더해집니다. 확률은 더 오르지 않고 4% 그대로입니다. 남은 시간은 2시간을 넘을 수 없어, 넘게 될 때는 쓸 수 없습니다.
+<li><b>이어 쓰기</b>: 켜져 있을 때 하나 더 쓰면 남은 시간에 30분이 더해집니다. 확률은 더 오르지 않고 <span data-live="lure.on">4%</span> 그대로입니다. 남은 시간은 2시간을 넘을 수 없어, 넘게 될 때는 쓸 수 없습니다.
 </li>
 <li><b>게임을 끈 동안</b>: 게임을 꺼도 유인 향의 시간은 흐릅니다.
 </li>
@@ -141,38 +142,39 @@
 <tr><td>D</td><td>0~7</td><td>34.9%</td><td>21.3%</td></tr>
 </table></div>
 <h2>9. 뽑기</h2>
-<p>상점의 «뽑기» 탭에서 젬으로 뽑는 다섯 가지 뽑기입니다. 현금으로 직접 뽑지 않습니다. 결과는 서버가 무작위로 정합니다. 뽑기 화면의 «확률» 버튼에도 이 절과 같은 확률을 보입니다.</p>
-<div class="table"><table>
+<p>상점의 «뽑기» 탭에서 젬으로 뽑는 <span data-live="gacha.count">다섯 가지</span> 뽑기입니다. 현금으로 직접 뽑지 않습니다. 결과는 서버가 무작위로 정합니다. 뽑기 화면의 «확률» 버튼에도 이 절과 같은 확률을 보입니다.</p>
+<div data-live="gacha.summary"><div class="table"><table>
 <tr><th>뽑기</th><th>나오는 것</th><th>1회</th><th>10회</th><th>10회 보장</th><th>천장</th></tr>
 <tr><td>별빛 소환</td><td>몬스터</td><td>젬 150</td><td>젬 1,350</td><td>영웅 이상 1마리</td><td>별빛 몬스터 없이 60번째면 별빛 몬스터</td></tr>
 <tr><td>달빛 소환</td><td>몬스터</td><td>젬 150</td><td>젬 1,350</td><td>영웅 이상 1마리</td><td>달빛 몬스터 없이 60번째면 달빛 몬스터</td></tr>
 <tr><td>햇빛 소환</td><td>몬스터</td><td>젬 150</td><td>젬 1,350</td><td>영웅 이상 1마리</td><td>햇빛 몬스터 없이 60번째면 햇빛 몬스터</td></tr>
 <tr><td>옷장 뽑기</td><td>스킨</td><td>젬 100</td><td>젬 900</td><td>영웅 이상 1개</td><td>전설 없이 60번째면 전설</td></tr>
 <tr><td>보급 상자</td><td>마취탄 · 재료 · 골드 등</td><td>젬 60 (하루 첫 1회는 젬 30)</td><td>젬 540</td><td>유인 향 이상 1개</td><td>없음</td></tr>
-</table></div>
+</table></div></div>
 <p><b>10회 보장</b>: 10회 뽑기에서 앞의 아홉 개에 보장 등급이 하나도 없으면, 열 번째는 보장 등급 안에서 확률의 비율대로 다시 뽑습니다. 그때 열 번째의 확률은 아래와 같습니다. 천장이 걸린 뽑기는 천장이 먼저입니다.</p>
-<div class="table"><table>
+<div data-live="gacha.ten"><div class="table"><table>
 <tr><th>뽑기</th><th>열 번째를 다시 뽑을 때의 확률</th></tr>
 <tr><td>별빛 소환</td><td>별빛 몬스터(전설) 16.667%, 영웅 83.333%</td></tr>
 <tr><td>달빛 소환</td><td>달빛 몬스터(전설) 16.667%, 영웅 83.333%</td></tr>
 <tr><td>햇빛 소환</td><td>햇빛 몬스터(전설) 16.667%, 영웅 83.333%</td></tr>
 <tr><td>옷장 뽑기</td><td>전설 17.857%, 영웅 82.143%</td></tr>
 <tr><td>보급 상자</td><td>유인 향 1개 44.444%, 고급 마취탄 5개 33.333%, 보스 마취탄 1개 16.667%, 특급 마취탄 1개 5.556%</td></tr>
-</table></div>
-<p><b>천장</b>: 천장 등급 없이 59번 뽑은 뒤의 60번째 뽑기는 반드시 천장 등급(별빛 소환은 별빛 몬스터, 달빛 소환은 달빛 몬스터, 햇빛 소환은 햇빛 몬스터, 옷장 뽑기는 전설)이 나옵니다. 천장 등급이 나오면(천장 전에 나와도) 횟수는 0으로 돌아갑니다. 횟수는 계정마다 뽑기별로 세고, 10회 뽑기는 열 번으로 셉니다. 뽑기 화면에 천장까지 남은 횟수를 늘 보입니다.</p>
+</table></div></div>
+<p><b>천장</b>: 천장 등급 없이 <span data-live="gacha.pity_before">59</span>번 뽑은 뒤의 <span data-live="gacha.pity_at">60</span>번째 뽑기는 반드시 천장 등급(별빛 소환은 별빛 몬스터, 달빛 소환은 달빛 몬스터, 햇빛 소환은 햇빛 몬스터, 옷장 뽑기는 전설)이 나옵니다. 천장 등급이 나오면(천장 전에 나와도) 횟수는 0으로 돌아갑니다. 횟수는 계정마다 뽑기별로 세고, 10회 뽑기는 열 번으로 셉니다. 뽑기 화면에 천장까지 남은 횟수를 늘 보입니다.</p>
 <p><b>판매 기간</b>: 별빛 · 달빛 · 햇빛 소환과 옷장 뽑기는 판매 기간을 정해 팔 수 있습니다. 끝나는 날이 정해진 뽑기에는 그날까지 남은 날(«D-n»)을 보입니다. 기간이 끝나면 소환은 14일 동안 «판매 종료»로 남았다가 사라지고, 옷장 뽑기는 «판매 종료»로 남아 스킨 조각을 계속 바꿀 수 있습니다. 판매 종료 화면에서도 확률 · 미리보기는 볼 수 있지만 뽑을 수는 없습니다. 천장까지의 횟수는 판매가 끝나도 남아 다음에 같은 뽑기가 열리면 이어서 셉니다. 보급 상자는 늘 판매합니다.</p>
-<p><b>10회 할인 표시</b>: 10회 버튼의 «할인» 표시는 1회 값 열 번과 10회 값의 차이입니다(별빛 · 달빛 · 햇빛 소환 · 옷장 뽑기 · 보급 상자 모두 10%). 보급 상자의 하루 첫 1회 값(젬 30)과는 비교하지 않습니다.</p>
-<p><b>보급 상자 하루 첫 1회</b>: 한국 시간으로 하루의 첫 1회 뽑기만 젬 30입니다. 10회 뽑기에는 쓰지 않습니다.</p>
+<p><b>10회 할인 표시</b>: 10회 버튼의 «할인» 표시는 1회 값 열 번과 10회 값의 차이입니다(<span data-live="gacha.discount">별빛 소환 · 달빛 소환 · 햇빛 소환 · 옷장 뽑기 · 보급 상자 모두 10%</span>). 보급 상자의 하루 첫 1회 값(<span data-live="gacha.first_daily">젬 30</span>)과는 비교하지 않습니다.</p>
+<p><b>보급 상자 하루 첫 1회</b>: 한국 시간으로 하루의 첫 1회 뽑기만 <span data-live="gacha.first_daily">젬 30</span>입니다. 10회 뽑기에는 쓰지 않습니다.</p>
 <p><b>기록</b>: 뽑은 기록(언제 · 무엇을 · 얼마에)은 서버에 1년 동안 보관합니다.</p>
 <p>아래 확률은 천장과 10회 보장이 걸리지 않은 한 번의 뽑기 확률입니다. 등급 안에서는 종 · 스킨 · 속성마다 같은 확률로 나오고, 하나의 확률은 «등급 확률 ÷ 등급 안의 수»입니다. 소수 넷째 자리에서 반올림했습니다.</p>
-<h3>9-1. 별빛 소환</h3>
-<div class="table"><table>
+<section data-live-section="monster">
+<h3>9-1. <span data-live="gacha.name.monster">별빛 소환</span></h3>
+<div data-live="gacha.tiers.monster"><div class="table"><table>
 <tr><th>등급</th><th>확률</th><th>나오는 종</th><th>종 하나의 확률</th></tr>
 <tr><td>별빛 몬스터(전설)</td><td>2%</td><td>별빛 몬스터(뽑기로만 얻는 종) 8종</td><td>0.25%</td></tr>
 <tr><td>영웅</td><td>10%</td><td>들판에서 잡을 수 있는 1단계 영웅 종 22종</td><td>0.455%</td></tr>
 <tr><td>희귀</td><td>28%</td><td>들판에서 잡을 수 있는 1단계 희귀 종 37종</td><td>0.757%</td></tr>
 <tr><td>일반</td><td>60%</td><td>들판에서 잡을 수 있는 1단계 일반 종 59종</td><td>1.017%</td></tr>
-</table></div>
+</table></div></div>
 <ul>
 <li>뽑은 몬스터는 레벨 1이고, 잠재력 등급(8항)과 개체값은 포획과 같은 방법으로 정합니다. 도감에는 잡은 것과 같이 오릅니다.
 </li>
@@ -181,19 +183,21 @@
 <li>보관함 빈칸이 뽑는 수보다 적으면 뽑을 수 없습니다.
 </li>
 </ul>
-<p><b>별빛 몬스터(전설) 8종 (종마다 0.25%)</b>: 노바곤, 블로판다, 스타콘, 제피린, 젬딜로, 크리스타플라이, 펄오터, 피니아</p>
-<p><b>영웅 22종 (종마다 0.455%)</b>: 숲: 랜티, 리프윔 / 사막: 볼트윔, 아워리 / 설원: 벨루노트, 프로스트윔 / 달빛 묘지: 본윔, 위스펠 / 그림자 성: 나이트윔, 리플링 / 산호 바다: 잉크토, 타이드윔 / 구름 섬: 그리플링, 스카이윔 / 화산 섬: 파이어윔 / 안개 늪: 마이어윔 / 수정 협곡: 지오윔 / 태엽 공장: 클락윔 / 과자 마을: 롤리윔 / 정글 유적: 케찰윔 / 은하 하늘: 코스모윔 / 악몽의 근원: 헤이즈윔</p>
-<p><b>희귀 37종 (종마다 0.757%)</b>: 숲: 듀윙, 코그봇, 파인나이트 / 사막: 디그봇, 샌드메이지, 쿼츠호그 / 설원: 나르시클, 예티니, 오로리 / 달빛 묘지: 머미트, 툼모스, 패치볼트 / 그림자 성: 그리모, 루나울프, 커스돌 / 산호 바다: 서브봇, 시레니, 잽레이 / 구름 섬: 라이님버스, 레인버그, 프롭봇 / 화산 섬: 라바뉴트, 엠버플라이 / 안개 늪: 카피블룸, 포그멜레온 / 수정 협곡: 포클, 픽놈 / 태엽 공장: 스핀탑, 워블리 / 과자 마을: 마카햄, 케이클릿 / 정글 유적: 터스키, 허미 / 은하 하늘: 새티, 코메타프 / 악몽의 근원: 멜틱, 필로위</p>
-<p><b>일반 59종 (종마다 1.017%)</b>: 숲: 스누쉬룸, 스플로기, 에이코니, 엠버폭, 플러프울 / 사막: 듄캣, 볼트피온, 샌드쉘, 캑티, 케틀리 / 설원: 게일턴, 스노몽, 스노버니, 프로스젤리, 플리펭 / 달빛 묘지: 고스티, 레이비, 본펍, 웨비, 좀블 / 그림자 성: 가르고, 뱀핍, 샹들리, 임피, 헬킷 / 산호 바다: 스냅크랩, 시포니, 코랄리, 클램펄, 퍼피쉬 / 구름 섬: 램퍼프, 빈스프리, 스탈렛, 엄브리, 카이티 / 화산 섬: 마그마이트, 바사크록, 애시빌 / 안개 늪: 머드스킵, 모스로그, 피칠링 / 수정 협곡: 글린핍, 샤디, 카트봇 / 태엽 공장: 스퀴키, 틱마우스, 틴솔 / 과자 마을: 젤리비, 진저키드, 푸딩고 / 정글 유적: 슬로티, 코코몽크, 티키모 / 은하 하늘: 라코멧, 애스터로이, 유포비 / 악몽의 근원: 기글레나, 미러킨, 엠티헬름</p>
-<h3>9-2. 달빛 소환</h3>
+<p><b><span data-live="gacha.head.monster.starlight">별빛 몬스터(전설) 8종 (종마다 0.25%)</span></b>: 노바곤, 블로판다, 스타콘, 제피린, 젬딜로, 크리스타플라이, 펄오터, 피니아</p>
+<p><b><span data-live="gacha.head.monster.epic">영웅 22종 (종마다 0.455%)</span></b>: 숲: 랜티, 리프윔 / 사막: 볼트윔, 아워리 / 설원: 벨루노트, 프로스트윔 / 달빛 묘지: 본윔, 위스펠 / 그림자 성: 나이트윔, 리플링 / 산호 바다: 잉크토, 타이드윔 / 구름 섬: 그리플링, 스카이윔 / 화산 섬: 파이어윔 / 안개 늪: 마이어윔 / 수정 협곡: 지오윔 / 태엽 공장: 클락윔 / 과자 마을: 롤리윔 / 정글 유적: 케찰윔 / 은하 하늘: 코스모윔 / 악몽의 근원: 헤이즈윔</p>
+<p><b><span data-live="gacha.head.monster.rare">희귀 37종 (종마다 0.757%)</span></b>: 숲: 듀윙, 코그봇, 파인나이트 / 사막: 디그봇, 샌드메이지, 쿼츠호그 / 설원: 나르시클, 예티니, 오로리 / 달빛 묘지: 머미트, 툼모스, 패치볼트 / 그림자 성: 그리모, 루나울프, 커스돌 / 산호 바다: 서브봇, 시레니, 잽레이 / 구름 섬: 라이님버스, 레인버그, 프롭봇 / 화산 섬: 라바뉴트, 엠버플라이 / 안개 늪: 카피블룸, 포그멜레온 / 수정 협곡: 포클, 픽놈 / 태엽 공장: 스핀탑, 워블리 / 과자 마을: 마카햄, 케이클릿 / 정글 유적: 터스키, 허미 / 은하 하늘: 새티, 코메타프 / 악몽의 근원: 멜틱, 필로위</p>
+<p><b><span data-live="gacha.head.monster.common">일반 59종 (종마다 1.017%)</span></b>: 숲: 스누쉬룸, 스플로기, 에이코니, 엠버폭, 플러프울 / 사막: 듄캣, 볼트피온, 샌드쉘, 캑티, 케틀리 / 설원: 게일턴, 스노몽, 스노버니, 프로스젤리, 플리펭 / 달빛 묘지: 고스티, 레이비, 본펍, 웨비, 좀블 / 그림자 성: 가르고, 뱀핍, 샹들리, 임피, 헬킷 / 산호 바다: 스냅크랩, 시포니, 코랄리, 클램펄, 퍼피쉬 / 구름 섬: 램퍼프, 빈스프리, 스탈렛, 엄브리, 카이티 / 화산 섬: 마그마이트, 바사크록, 애시빌 / 안개 늪: 머드스킵, 모스로그, 피칠링 / 수정 협곡: 글린핍, 샤디, 카트봇 / 태엽 공장: 스퀴키, 틱마우스, 틴솔 / 과자 마을: 젤리비, 진저키드, 푸딩고 / 정글 유적: 슬로티, 코코몽크, 티키모 / 은하 하늘: 라코멧, 애스터로이, 유포비 / 악몽의 근원: 기글레나, 미러킨, 엠티헬름</p>
+</section>
+<section data-live-section="moon">
+<h3>9-2. <span data-live="gacha.name.moon">달빛 소환</span></h3>
 <p>값 · 10회 보장 · 천장은 별빛 소환과 같고, 맨 위 등급만 달빛 몬스터입니다. 천장 횟수는 별빛 소환과 따로 셉니다.</p>
-<div class="table"><table>
+<div data-live="gacha.tiers.moon"><div class="table"><table>
 <tr><th>등급</th><th>확률</th><th>나오는 종</th><th>종 하나의 확률</th></tr>
 <tr><td>달빛 몬스터(전설)</td><td>2%</td><td>달빛 몬스터(뽑기로만 얻는 종) 6종</td><td>0.333%</td></tr>
 <tr><td>영웅</td><td>10%</td><td>들판에서 잡을 수 있는 1단계 영웅 종 22종</td><td>0.455%</td></tr>
 <tr><td>희귀</td><td>28%</td><td>들판에서 잡을 수 있는 1단계 희귀 종 37종</td><td>0.757%</td></tr>
 <tr><td>일반</td><td>60%</td><td>들판에서 잡을 수 있는 1단계 일반 종 59종</td><td>1.017%</td></tr>
-</table></div>
+</table></div></div>
 <ul>
 <li>뽑은 몬스터는 레벨 1이고, 잠재력 등급(8항)과 개체값은 포획과 같은 방법으로 정합니다. 도감에는 잡은 것과 같이 오릅니다.
 </li>
@@ -202,19 +206,21 @@
 <li>보관함 빈칸이 뽑는 수보다 적으면 뽑을 수 없습니다.
 </li>
 </ul>
-<p><b>달빛 몬스터(전설) 6종 (종마다 0.333%)</b>: 루나모스, 루나스완, 루나핀, 문비틀, 문타이거, 코알루나</p>
-<p><b>영웅 22종 (종마다 0.455%)</b>: 숲: 랜티, 리프윔 / 사막: 볼트윔, 아워리 / 설원: 벨루노트, 프로스트윔 / 달빛 묘지: 본윔, 위스펠 / 그림자 성: 나이트윔, 리플링 / 산호 바다: 잉크토, 타이드윔 / 구름 섬: 그리플링, 스카이윔 / 화산 섬: 파이어윔 / 안개 늪: 마이어윔 / 수정 협곡: 지오윔 / 태엽 공장: 클락윔 / 과자 마을: 롤리윔 / 정글 유적: 케찰윔 / 은하 하늘: 코스모윔 / 악몽의 근원: 헤이즈윔</p>
-<p><b>희귀 37종 (종마다 0.757%)</b>: 숲: 듀윙, 코그봇, 파인나이트 / 사막: 디그봇, 샌드메이지, 쿼츠호그 / 설원: 나르시클, 예티니, 오로리 / 달빛 묘지: 머미트, 툼모스, 패치볼트 / 그림자 성: 그리모, 루나울프, 커스돌 / 산호 바다: 서브봇, 시레니, 잽레이 / 구름 섬: 라이님버스, 레인버그, 프롭봇 / 화산 섬: 라바뉴트, 엠버플라이 / 안개 늪: 카피블룸, 포그멜레온 / 수정 협곡: 포클, 픽놈 / 태엽 공장: 스핀탑, 워블리 / 과자 마을: 마카햄, 케이클릿 / 정글 유적: 터스키, 허미 / 은하 하늘: 새티, 코메타프 / 악몽의 근원: 멜틱, 필로위</p>
-<p><b>일반 59종 (종마다 1.017%)</b>: 숲: 스누쉬룸, 스플로기, 에이코니, 엠버폭, 플러프울 / 사막: 듄캣, 볼트피온, 샌드쉘, 캑티, 케틀리 / 설원: 게일턴, 스노몽, 스노버니, 프로스젤리, 플리펭 / 달빛 묘지: 고스티, 레이비, 본펍, 웨비, 좀블 / 그림자 성: 가르고, 뱀핍, 샹들리, 임피, 헬킷 / 산호 바다: 스냅크랩, 시포니, 코랄리, 클램펄, 퍼피쉬 / 구름 섬: 램퍼프, 빈스프리, 스탈렛, 엄브리, 카이티 / 화산 섬: 마그마이트, 바사크록, 애시빌 / 안개 늪: 머드스킵, 모스로그, 피칠링 / 수정 협곡: 글린핍, 샤디, 카트봇 / 태엽 공장: 스퀴키, 틱마우스, 틴솔 / 과자 마을: 젤리비, 진저키드, 푸딩고 / 정글 유적: 슬로티, 코코몽크, 티키모 / 은하 하늘: 라코멧, 애스터로이, 유포비 / 악몽의 근원: 기글레나, 미러킨, 엠티헬름</p>
-<h3>9-3. 햇빛 소환</h3>
+<p><b><span data-live="gacha.head.moon.moonlight">달빛 몬스터(전설) 6종 (종마다 0.333%)</span></b>: 루나모스, 루나스완, 루나핀, 문비틀, 문타이거, 코알루나</p>
+<p><b><span data-live="gacha.head.moon.epic">영웅 22종 (종마다 0.455%)</span></b>: 숲: 랜티, 리프윔 / 사막: 볼트윔, 아워리 / 설원: 벨루노트, 프로스트윔 / 달빛 묘지: 본윔, 위스펠 / 그림자 성: 나이트윔, 리플링 / 산호 바다: 잉크토, 타이드윔 / 구름 섬: 그리플링, 스카이윔 / 화산 섬: 파이어윔 / 안개 늪: 마이어윔 / 수정 협곡: 지오윔 / 태엽 공장: 클락윔 / 과자 마을: 롤리윔 / 정글 유적: 케찰윔 / 은하 하늘: 코스모윔 / 악몽의 근원: 헤이즈윔</p>
+<p><b><span data-live="gacha.head.moon.rare">희귀 37종 (종마다 0.757%)</span></b>: 숲: 듀윙, 코그봇, 파인나이트 / 사막: 디그봇, 샌드메이지, 쿼츠호그 / 설원: 나르시클, 예티니, 오로리 / 달빛 묘지: 머미트, 툼모스, 패치볼트 / 그림자 성: 그리모, 루나울프, 커스돌 / 산호 바다: 서브봇, 시레니, 잽레이 / 구름 섬: 라이님버스, 레인버그, 프롭봇 / 화산 섬: 라바뉴트, 엠버플라이 / 안개 늪: 카피블룸, 포그멜레온 / 수정 협곡: 포클, 픽놈 / 태엽 공장: 스핀탑, 워블리 / 과자 마을: 마카햄, 케이클릿 / 정글 유적: 터스키, 허미 / 은하 하늘: 새티, 코메타프 / 악몽의 근원: 멜틱, 필로위</p>
+<p><b><span data-live="gacha.head.moon.common">일반 59종 (종마다 1.017%)</span></b>: 숲: 스누쉬룸, 스플로기, 에이코니, 엠버폭, 플러프울 / 사막: 듄캣, 볼트피온, 샌드쉘, 캑티, 케틀리 / 설원: 게일턴, 스노몽, 스노버니, 프로스젤리, 플리펭 / 달빛 묘지: 고스티, 레이비, 본펍, 웨비, 좀블 / 그림자 성: 가르고, 뱀핍, 샹들리, 임피, 헬킷 / 산호 바다: 스냅크랩, 시포니, 코랄리, 클램펄, 퍼피쉬 / 구름 섬: 램퍼프, 빈스프리, 스탈렛, 엄브리, 카이티 / 화산 섬: 마그마이트, 바사크록, 애시빌 / 안개 늪: 머드스킵, 모스로그, 피칠링 / 수정 협곡: 글린핍, 샤디, 카트봇 / 태엽 공장: 스퀴키, 틱마우스, 틴솔 / 과자 마을: 젤리비, 진저키드, 푸딩고 / 정글 유적: 슬로티, 코코몽크, 티키모 / 은하 하늘: 라코멧, 애스터로이, 유포비 / 악몽의 근원: 기글레나, 미러킨, 엠티헬름</p>
+</section>
+<section data-live-section="sun">
+<h3>9-3. <span data-live="gacha.name.sun">햇빛 소환</span></h3>
 <p>값 · 10회 보장 · 천장은 별빛 소환과 같고, 맨 위 등급만 햇빛 몬스터입니다. 천장 횟수는 별빛 · 달빛 소환과 따로 셉니다.</p>
-<div class="table"><table>
+<div data-live="gacha.tiers.sun"><div class="table"><table>
 <tr><th>등급</th><th>확률</th><th>나오는 종</th><th>종 하나의 확률</th></tr>
 <tr><td>햇빛 몬스터(전설)</td><td>2%</td><td>햇빛 몬스터(뽑기로만 얻는 종) 6종</td><td>0.333%</td></tr>
 <tr><td>영웅</td><td>10%</td><td>들판에서 잡을 수 있는 1단계 영웅 종 22종</td><td>0.455%</td></tr>
 <tr><td>희귀</td><td>28%</td><td>들판에서 잡을 수 있는 1단계 희귀 종 37종</td><td>0.757%</td></tr>
 <tr><td>일반</td><td>60%</td><td>들판에서 잡을 수 있는 1단계 일반 종 59종</td><td>1.017%</td></tr>
-</table></div>
+</table></div></div>
 <ul>
 <li>뽑은 몬스터는 레벨 1이고, 잠재력 등급(8항)과 개체값은 포획과 같은 방법으로 정합니다. 도감에는 잡은 것과 같이 오릅니다.
 </li>
@@ -223,30 +229,34 @@
 <li>보관함 빈칸이 뽑는 수보다 적으면 뽑을 수 없습니다.
 </li>
 </ul>
-<p><b>햇빛 몬스터(전설) 6종 (종마다 0.333%)</b>: 솔거루, 솔라밍고, 솔루스터, 솔카멜, 솔플라티, 솔히포</p>
-<p><b>영웅 22종 (종마다 0.455%)</b>: 숲: 랜티, 리프윔 / 사막: 볼트윔, 아워리 / 설원: 벨루노트, 프로스트윔 / 달빛 묘지: 본윔, 위스펠 / 그림자 성: 나이트윔, 리플링 / 산호 바다: 잉크토, 타이드윔 / 구름 섬: 그리플링, 스카이윔 / 화산 섬: 파이어윔 / 안개 늪: 마이어윔 / 수정 협곡: 지오윔 / 태엽 공장: 클락윔 / 과자 마을: 롤리윔 / 정글 유적: 케찰윔 / 은하 하늘: 코스모윔 / 악몽의 근원: 헤이즈윔</p>
-<p><b>희귀 37종 (종마다 0.757%)</b>: 숲: 듀윙, 코그봇, 파인나이트 / 사막: 디그봇, 샌드메이지, 쿼츠호그 / 설원: 나르시클, 예티니, 오로리 / 달빛 묘지: 머미트, 툼모스, 패치볼트 / 그림자 성: 그리모, 루나울프, 커스돌 / 산호 바다: 서브봇, 시레니, 잽레이 / 구름 섬: 라이님버스, 레인버그, 프롭봇 / 화산 섬: 라바뉴트, 엠버플라이 / 안개 늪: 카피블룸, 포그멜레온 / 수정 협곡: 포클, 픽놈 / 태엽 공장: 스핀탑, 워블리 / 과자 마을: 마카햄, 케이클릿 / 정글 유적: 터스키, 허미 / 은하 하늘: 새티, 코메타프 / 악몽의 근원: 멜틱, 필로위</p>
-<p><b>일반 59종 (종마다 1.017%)</b>: 숲: 스누쉬룸, 스플로기, 에이코니, 엠버폭, 플러프울 / 사막: 듄캣, 볼트피온, 샌드쉘, 캑티, 케틀리 / 설원: 게일턴, 스노몽, 스노버니, 프로스젤리, 플리펭 / 달빛 묘지: 고스티, 레이비, 본펍, 웨비, 좀블 / 그림자 성: 가르고, 뱀핍, 샹들리, 임피, 헬킷 / 산호 바다: 스냅크랩, 시포니, 코랄리, 클램펄, 퍼피쉬 / 구름 섬: 램퍼프, 빈스프리, 스탈렛, 엄브리, 카이티 / 화산 섬: 마그마이트, 바사크록, 애시빌 / 안개 늪: 머드스킵, 모스로그, 피칠링 / 수정 협곡: 글린핍, 샤디, 카트봇 / 태엽 공장: 스퀴키, 틱마우스, 틴솔 / 과자 마을: 젤리비, 진저키드, 푸딩고 / 정글 유적: 슬로티, 코코몽크, 티키모 / 은하 하늘: 라코멧, 애스터로이, 유포비 / 악몽의 근원: 기글레나, 미러킨, 엠티헬름</p>
-<h3>9-4. 옷장 뽑기</h3>
+<p><b><span data-live="gacha.head.sun.sunlight">햇빛 몬스터(전설) 6종 (종마다 0.333%)</span></b>: 솔거루, 솔라밍고, 솔루스터, 솔카멜, 솔플라티, 솔히포</p>
+<p><b><span data-live="gacha.head.sun.epic">영웅 22종 (종마다 0.455%)</span></b>: 숲: 랜티, 리프윔 / 사막: 볼트윔, 아워리 / 설원: 벨루노트, 프로스트윔 / 달빛 묘지: 본윔, 위스펠 / 그림자 성: 나이트윔, 리플링 / 산호 바다: 잉크토, 타이드윔 / 구름 섬: 그리플링, 스카이윔 / 화산 섬: 파이어윔 / 안개 늪: 마이어윔 / 수정 협곡: 지오윔 / 태엽 공장: 클락윔 / 과자 마을: 롤리윔 / 정글 유적: 케찰윔 / 은하 하늘: 코스모윔 / 악몽의 근원: 헤이즈윔</p>
+<p><b><span data-live="gacha.head.sun.rare">희귀 37종 (종마다 0.757%)</span></b>: 숲: 듀윙, 코그봇, 파인나이트 / 사막: 디그봇, 샌드메이지, 쿼츠호그 / 설원: 나르시클, 예티니, 오로리 / 달빛 묘지: 머미트, 툼모스, 패치볼트 / 그림자 성: 그리모, 루나울프, 커스돌 / 산호 바다: 서브봇, 시레니, 잽레이 / 구름 섬: 라이님버스, 레인버그, 프롭봇 / 화산 섬: 라바뉴트, 엠버플라이 / 안개 늪: 카피블룸, 포그멜레온 / 수정 협곡: 포클, 픽놈 / 태엽 공장: 스핀탑, 워블리 / 과자 마을: 마카햄, 케이클릿 / 정글 유적: 터스키, 허미 / 은하 하늘: 새티, 코메타프 / 악몽의 근원: 멜틱, 필로위</p>
+<p><b><span data-live="gacha.head.sun.common">일반 59종 (종마다 1.017%)</span></b>: 숲: 스누쉬룸, 스플로기, 에이코니, 엠버폭, 플러프울 / 사막: 듄캣, 볼트피온, 샌드쉘, 캑티, 케틀리 / 설원: 게일턴, 스노몽, 스노버니, 프로스젤리, 플리펭 / 달빛 묘지: 고스티, 레이비, 본펍, 웨비, 좀블 / 그림자 성: 가르고, 뱀핍, 샹들리, 임피, 헬킷 / 산호 바다: 스냅크랩, 시포니, 코랄리, 클램펄, 퍼피쉬 / 구름 섬: 램퍼프, 빈스프리, 스탈렛, 엄브리, 카이티 / 화산 섬: 마그마이트, 바사크록, 애시빌 / 안개 늪: 머드스킵, 모스로그, 피칠링 / 수정 협곡: 글린핍, 샤디, 카트봇 / 태엽 공장: 스퀴키, 틱마우스, 틴솔 / 과자 마을: 젤리비, 진저키드, 푸딩고 / 정글 유적: 슬로티, 코코몽크, 티키모 / 은하 하늘: 라코멧, 애스터로이, 유포비 / 악몽의 근원: 기글레나, 미러킨, 엠티헬름</p>
+</section>
+<section data-live-section="skin">
+<h3>9-4. <span data-live="gacha.name.skin">옷장 뽑기</span></h3>
 <p>둘째 묶음부터의 스킨이 나옵니다. 첫 묶음 스킨은 나오지 않고 상점에서 젬으로 삽니다.</p>
-<div class="table"><table>
+<div data-live="gacha.tiers.skin"><div class="table"><table>
 <tr><th>등급</th><th>확률</th><th>스킨 수</th><th>스킨 하나의 확률</th><th>가진 스킨이 나오면 받는 스킨 조각</th><th>조각으로 바꿀 때 드는 조각</th></tr>
 <tr><td>전설</td><td>5%</td><td>12</td><td>0.417%</td><td>100</td><td>1,000</td></tr>
 <tr><td>영웅</td><td>23%</td><td>18</td><td>1.278%</td><td>30</td><td>300</td></tr>
 <tr><td>희귀</td><td>72%</td><td>18</td><td>4%</td><td>10</td><td>150</td></tr>
-</table></div>
+</table></div></div>
 <ul>
 <li>이미 가진 스킨도 같은 확률로 나오고, 그때는 스킨 대신 위 표의 스킨 조각을 받습니다.
 </li>
 <li>스킨 조각으로 옷장 뽑기 스킨 가운데 원하는 것을 골라 바꿀 수 있습니다(«조각 교환»). 이미 가진 스킨은 바꿀 수 없습니다.
 </li>
 </ul>
-<p><b>전설 12종 (스킨마다 0.417%)</b>: 무지개 수정 쿼츠보어, 별빛 왕 머미킹, 불사조 제니스윔, 스테인드글라스 스펙트릭스, 연주회 벨루첼로, 오로라 글래시윔, 은빛 기사 루나가루, 은하수 우르사스타, 진주 드레스 코랄퀸, 해돋이 이클립스윔, 황금 범선 크라카라벨, 황금 시계 크로노스핑크스</p>
-<p><b>영웅 18종 (스킨마다 1.278%)</b>: 공주 커스돌, 네온 볼트피온, 딸기 머플버니, 리본 머미트, 망토 본하운드, 발레 오로리, 별밤 샌드메이지, 생일 벌루니, 스키어 예티론, 아이돌 시레니, 왕관 킹클로, 튜브 히포켈프, 파라오 센티캣, 판초 알파클라, 해바라기 레인버그, 햇살 루나울프, 흰 연미복 좀버틀러, 흰 표범 헬팬서</p>
-<p><b>희귀 18종 (스킨마다 4%)</b>: 꽃피는 캑티, 눈사람 스노몽, 등불 축제 캑트블룸, 무지개 털 램퍼프, 사탕 웨비, 생일파티 본펍, 선원 플리펭, 요리사 스냅크랩, 용 연 카이티, 정원 가르고, 천사 임피, 초승달 스탈렛, 코코아 스노버니, 크리스털 샹들리, 탐험가 듄캣, 풍선 퍼피쉬, 호박 고스티, 회전목마 시포니</p>
-<h3>9-5. 보급 상자</h3>
+<p><b><span data-live="gacha.head.skin.legendary">전설 12종 (스킨마다 0.417%)</span></b>: 무지개 수정 쿼츠보어, 별빛 왕 머미킹, 불사조 제니스윔, 스테인드글라스 스펙트릭스, 연주회 벨루첼로, 오로라 글래시윔, 은빛 기사 루나가루, 은하수 우르사스타, 진주 드레스 코랄퀸, 해돋이 이클립스윔, 황금 범선 크라카라벨, 황금 시계 크로노스핑크스</p>
+<p><b><span data-live="gacha.head.skin.epic">영웅 18종 (스킨마다 1.278%)</span></b>: 공주 커스돌, 네온 볼트피온, 딸기 머플버니, 리본 머미트, 망토 본하운드, 발레 오로리, 별밤 샌드메이지, 생일 벌루니, 스키어 예티론, 아이돌 시레니, 왕관 킹클로, 튜브 히포켈프, 파라오 센티캣, 판초 알파클라, 해바라기 레인버그, 햇살 루나울프, 흰 연미복 좀버틀러, 흰 표범 헬팬서</p>
+<p><b><span data-live="gacha.head.skin.rare">희귀 18종 (스킨마다 4%)</span></b>: 꽃피는 캑티, 눈사람 스노몽, 등불 축제 캑트블룸, 무지개 털 램퍼프, 사탕 웨비, 생일파티 본펍, 선원 플리펭, 요리사 스냅크랩, 용 연 카이티, 정원 가르고, 천사 임피, 초승달 스탈렛, 코코아 스노버니, 크리스털 샹들리, 탐험가 듄캣, 풍선 퍼피쉬, 호박 고스티, 회전목마 시포니</p>
+</section>
+<section data-live-section="supply">
+<h3>9-5. <span data-live="gacha.name.supply">보급 상자</span></h3>
 <p>한 번에 아래 가운데 하나가 나옵니다.</p>
-<div class="table"><table>
+<div data-live="gacha.tiers.supply"><div class="table"><table>
 <tr><th>내용</th><th>확률</th></tr>
 <tr><td>골드 (사냥 140분치, 최소 10,000)</td><td>30%</td></tr>
 <tr><td>고급 마취탄 2개</td><td>25%</td></tr>
@@ -256,23 +266,25 @@
 <tr><td>고급 마취탄 5개</td><td>6%</td></tr>
 <tr><td>보스 마취탄 1개</td><td>3%</td></tr>
 <tr><td>특급 마취탄 1개</td><td>1%</td></tr>
-</table></div>
+</table></div></div>
 <ul>
 <li>골드의 양은 뽑는 순간에 사냥하고 있는 스테이지의 분당 골드 × 140분을 10,000 단위로 반올림한 값이고, 10,000보다 적으면 10,000입니다. 예: 1-10 30,000, 7-10 200,000. 확률은 스테이지와 상관없이 같습니다.
 </li>
-<li>진화 재료의 속성은 11가지(불, 물, 풀, 바람, 땅, 번개, 독, 얼음, 악마, 언데드, 중립) 가운데 같은 확률로 정합니다. 속성 하나의 진화 재료는 1.364%입니다.
+<li>진화 재료의 속성은 11가지(불, 물, 풀, 바람, 땅, 번개, 독, 얼음, 악마, 언데드, 중립) 가운데 같은 확률로 정합니다. 속성 하나의 진화 재료는 <span data-live="gacha.element.supply">1.364%</span>입니다.
 </li>
-<li>10회 보장의 «유인 향 이상»은 유인 향 1개, 고급 마취탄 5개, 보스 마취탄 1개, 특급 마취탄 1개입니다.
+<li>10회 보장의 «<span data-live="gacha.ten_floor.supply">유인 향 이상</span>»은 <span data-live="gacha.ten_items.supply">유인 향 1개, 고급 마취탄 5개, 보스 마취탄 1개, 특급 마취탄 1개</span>입니다.
 </li>
 </ul>
+</section>
+<div data-live="gacha.extra"></div>
 <h2>10. 제작 대성공</h2>
-<p>제작소에서 아래 세 가지를 만들면, 다 만든 것을 받을 때 하나마다 대성공이 있는지 서버가 무작위로 정합니다. 대성공하면 같은 아이템을 1개 더 받습니다.</p>
-<div class="table"><table>
+<p>제작소에서 아래 <span data-live="great.count">세 가지</span>를 만들면, 다 만든 것을 받을 때 하나마다 대성공이 있는지 서버가 무작위로 정합니다. 대성공하면 같은 아이템을 1개 더 받습니다.</p>
+<div data-live="great.table"><div class="table"><table>
 <tr><th>만드는 것</th><th>대성공 확률(하나마다)</th><th>대성공하면</th></tr>
 <tr><td>일반 마취탄</td><td>10%</td><td>일반 마취탄 1개 더</td></tr>
 <tr><td>고급 마취탄</td><td>10%</td><td>고급 마취탄 1개 더</td></tr>
 <tr><td>유인 향</td><td>10%</td><td>유인 향 1개 더</td></tr>
-</table></div>
+</table></div></div>
 <ul>
 <li>더 받은 것은 하루 · 한 주에 만들 수 있는 수에 세지 않습니다.
 </li>
@@ -302,8 +314,8 @@
 <h2>12. 랜덤 상자와 장비 상자</h2>
 <h3>12-1. 랜덤 상자</h3>
 <p>상점 «아이템» 탭의 젬 상점에서 젬으로 사는 상자입니다. 사면 가방에 들어가고, 든 아이템은 정해져 있습니다. 나오는 개수는 가방에서 상자를 열 때 서버가 무작위로 정합니다. 여러 개를 한 번에 열어도 상자마다 따로 정합니다. 상품 카드의 «!»와 정보 창, 구매 창에도 같은 확률을 보입니다.</p>
-<p><b>변덕의 주사위 상자</b>: 젬 150, 하루 5번</p>
-<div class="table"><table>
+<p><b>변덕의 주사위 상자</b>: <span data-live="box.gem_talent_dice_box.price">젬 150, 하루 5번</span></p>
+<div data-live="box.gem_talent_dice_box"><div class="table"><table>
 <tr><th>변덕의 주사위</th><th>확률</th></tr>
 <tr><td>3개</td><td>25%</td></tr>
 <tr><td>4개</td><td>20%</td></tr>
@@ -313,15 +325,15 @@
 <tr><td>8개</td><td>8%</td></tr>
 <tr><td>9개</td><td>5%</td></tr>
 <tr><td>10개</td><td>3%</td></tr>
-</table></div>
-<p><b>재능의 돌 상자</b>: 젬 500, 주 3번</p>
-<div class="table"><table>
+</table></div></div>
+<p><b>재능의 돌 상자</b>: <span data-live="box.gem_talent_stone_box.price">젬 500, 주 3번</span></p>
+<div data-live="box.gem_talent_stone_box"><div class="table"><table>
 <tr><th>재능의 돌</th><th>확률</th></tr>
 <tr><td>2개</td><td>50%</td></tr>
 <tr><td>3개</td><td>30%</td></tr>
 <tr><td>4개</td><td>15%</td></tr>
 <tr><td>5개</td><td>5%</td></tr>
-</table></div>
+</table></div></div>
 <h3>12-2. 장비 상자</h3>
 <p>열면 파티 자리에 끼우는 장비 하나가 나오는 상자입니다. 어떤 장비가 나올지는 가방에서 상자를 열 때 서버가 무작위로 정합니다. 여러 개를 한 번에 열어도 상자마다 따로 정합니다.</p>
 <div class="table"><table>
@@ -357,4 +369,319 @@
 <h2>14. 변경</h2>
 <p>확률을 바꾸면 바꾸기 전에 게임 안 우편과 이 페이지로 알립니다.</p>
 <p><a href="index.html">← 안내 목록</a></p>
+<script data-endpoint="https://rlxnjqaugctjxhkuygll.supabase.co/functions/v1/api/v1/probability">
+// 공개 확률 정보 페이지(docs/store/probability.md → tools/policy_site.py)의 «서버 값» 칸을 그린다 (이슈 #1632).
+//
+// 페이지에서: tools/policy_site.py가 이 파일을 probability.html에 넣는다. 페이지가 열리면 GET /v1/probability(로그인 없이,
+//   supabase/API.md)를 읽어 data-live 칸을 서버의 지금 값으로 다시 그리고, 맨 위 «기준» 줄을 바꾼다. 못 읽으면 칸은 그대로
+//   (페이지를 만든 때의 값)이고 «기준» 줄만 «읽지 못했다»로 바꾼다.
+// node에서: node tools/probability_live.js render [아는 뽑기 id,...] < 응답.json → {칸: HTML} JSON.
+//   policy_site.py --prerender가 미리 써 둘 값을 서버 값으로 채울 때, supabase/tests/probability_page.py가 그린 칸이
+//   probability.md의 글과 같은지 볼 때 쓴다. 그래서 칸의 HTML은 policy_site.py가 마크다운에서 만드는 것과 한 글자도 같아야 한다.
+//
+// 칸 이름(probability.md의 [[칸:글]] · <!-- live: 칸 -->)은 아래 render()의 slots에 있다. 값이 없거나 모양이 다르면 그 칸은
+// 그리지 않는다(null). 페이지는 그 칸을 미리 써 둔 값 그대로 둔다.
+(function () {
+  "use strict";
+
+  const RARITY = { legendary: "전설", epic: "영웅", rare: "희귀", common: "일반" };
+  const GROUP = { star: "별빛", moon: "달빛", sun: "햇빛" };
+  const CURRENCY = { gem: "젬", gold: "골드" };
+  const RESULT = { monster: "몬스터", skin: "스킨", items: "마취탄 · 재료 · 골드 등" };
+  const COUNT_WORD = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"];
+  // 서버 items에 이름이 없는 아이템(마취탄 · 유인 향). 서버의 item_names가 있으면 그것이 먼저다.
+  const NAMES = {
+    tranq_basic: "일반 마취탄", tranq_advanced: "고급 마취탄", tranq_special: "특급 마취탄", tranq_boss: "보스 마취탄",
+    lure_incense: "유인 향",
+  };
+  // 예시 표(5항)의 상황: [등급, 남은 HP 비율, 표의 글].
+  const EXAMPLES = [
+    ["common", 1, "일반 등급, HP 100%"], ["common", 0.01, "일반 등급, HP 1%"], ["rare", 0.25, "희귀 등급, HP 25%"],
+    ["epic", 0.1, "영웅 등급, HP 10%"], ["legendary", 0.01, "전설 등급, HP 1%"],
+  ];
+  const EXAMPLE_DARTS = ["tranq_basic", "tranq_advanced", "tranq_special"];
+  const HP_ROWS = [1, 0.5, 0.25, 0.1, 0.01];
+
+  // ---------- 글자 ----------
+
+  function esc(s) {  // Python html.escape와 같다.
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+  }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function round(v, digits) {
+    const k = Math.pow(10, digits);
+    return Math.round(v * k + (v >= 0 ? 1e-9 : -1e-9)) / k;
+  }
+  function num(v, digits) { return String(round(v, digits)); }
+  function pct(rate, digits) { return num(rate * 100, digits === undefined ? 4 : digits) + "%"; }
+  function int(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function times(v) { const s = num(v, 2); return "×" + (s.indexOf(".") < 0 ? s + ".0" : s); }
+  function countWord(n) { return (COUNT_WORD[n] || String(n)) + " 가지"; }
+  function seconds(s) {
+    if (s < 60) return s + "초";
+    return Math.floor(s / 60) + "분" + (s % 60 ? " " + (s % 60) + "초" : "");
+  }
+  function kst(iso) {
+    const t = new Date(Date.parse(iso) + 9 * 3600 * 1000);
+    const two = (n) => String(n).padStart(2, "0");
+    return t.getUTCFullYear() + "년 " + (t.getUTCMonth() + 1) + "월 " + t.getUTCDate() + "일 " + two(t.getUTCHours()) + ":" + two(t.getUTCMinutes());
+  }
+  function table(head, rows) {  // policy_site.py render()의 표와 같다.
+    const tr = (cells, tag) => "<tr>" + cells.map((c) => "<" + tag + ">" + esc(c) + "</" + tag + ">").join("") + "</tr>";
+    return '<div class="table"><table>\n' + [tr(head, "th")].concat(rows.map((r) => tr(r, "td"))).join("\n") + "\n</table></div>";
+  }
+  function pre(text) { return "<pre><code>" + esc(text) + "</code></pre>"; }
+
+  // ---------- 포획 ----------
+
+  function capture(data) {
+    const c = data && data.capture;
+    if (!c || typeof c !== "object") return null;
+    const hp = c.hp_modifier || {};
+    const r = c.rarity_modifier || {};
+    const ok = isNum(c.probability_min) && isNum(c.probability_max) && isNum(hp.coefficient) && isNum(hp.exponent)
+      && ["common", "rare", "epic", "legendary"].every((k) => isNum(r[k]));
+    return ok ? c : null;
+  }
+  function dart(data, id) {
+    const t = (data && Array.isArray(data.tranqs) ? data.tranqs : []).find((x) => x && x.id === id);
+    return t && isNum(t.base_rate) ? t.base_rate : null;
+  }
+  function hpMod(c, ratio) { return 1 + c.hp_modifier.coefficient * Math.pow(1 - ratio, c.hp_modifier.exponent); }
+  function exampleCell(c, base, rarity, ratio) {
+    const raw = base * c.rarity_modifier[rarity] * hpMod(c, ratio);
+    if (raw >= c.probability_max) return pct(c.probability_max, 1) + "(상한)";
+    if (raw <= c.probability_min) return pct(c.probability_min, 1) + "(하한)";
+    const p = raw * 100;
+    return (Math.abs(p - Math.round(p)) < 1e-9 ? String(Math.round(p)) : p.toFixed(1)) + "%";
+  }
+
+  // ---------- 뽑기 ----------
+
+  function itemName(data, id) {
+    const names = (data && data.item_names) || {};
+    return typeof names[id] === "string" ? names[id] : (NAMES[id] || id);
+  }
+  function supplyLabel(data, t) {
+    const g = t.grants || {};
+    const parts = [];
+    if (isNum(g.gold)) parts.push(isNum(g.gold_minutes) ? "골드 (사냥 " + g.gold_minutes + "분치, 최소 " + int(g.gold) + ")" : "골드 " + int(g.gold));
+    for (const [id, n] of Object.entries(g.items || {})) parts.push(itemName(data, id) + " " + n + "개");
+    if (g.evolution_material) parts.push("진화 재료 " + (g.evolution_material.count || 1) + "개(속성 무작위)");
+    return parts.join(" · ") || t.id;
+  }
+  function supplyShort(data, t) {
+    const items = Object.keys((t.grants || {}).items || {});
+    return items.length === 1 && Object.keys(t.grants).length === 1 ? itemName(data, items[0]) : supplyLabel(data, t);
+  }
+  // 등급 이름: 표의 «등급» 칸(full)과 천장 · 보장 글(short).
+  function grade(t, full) {
+    if (t.pool === "gacha_only") return (GROUP[t.group || "star"] || "") + " 몬스터" + (full ? "(전설)" : "");
+    return RARITY[t.rarity] || t.id;
+  }
+  function tierName(data, b, t, full) { return b.result === "items" ? (full ? supplyLabel(data, t) : supplyShort(data, t)) : grade(t, full); }
+  function okBanner(b) {
+    return b && typeof b.id === "string" && typeof b.name === "string" && RESULT[b.result] && Array.isArray(b.tiers)
+      && b.tiers.length > 0 && b.tiers.every((t) => t && isNum(t.rate) && (b.result === "items" || isNum(t.count)))
+      && b.price && isNum(b.price.single) && isNum(b.price.ten);
+  }
+  function banners(data) {
+    const list = data && Array.isArray(data.gacha) ? data.gacha : null;
+    return list && list.every(okBanner) ? list : null;
+  }
+  function priceText(b) {
+    const cur = CURRENCY[b.price.currency] || CURRENCY.gem;
+    return [cur + " " + int(b.price.single) + (isNum(b.price.first_daily_single) ? " (하루 첫 1회는 " + cur + " " + int(b.price.first_daily_single) + ")" : ""),
+      cur + " " + int(b.price.ten)];
+  }
+  function guaranteed(b) {
+    const ids = Array.isArray(b.ten_guarantee) ? b.ten_guarantee : [];
+    return b.tiers.filter((t) => ids.indexOf(t.id) >= 0);
+  }
+  function guaranteeText(data, b) {
+    const g = guaranteed(b);
+    if (!g.length) return "없음";
+    const unit = b.result === "monster" ? "마리" : "개";
+    const floor = b.result === "items" ? g.slice().sort((x, y) => y.rate - x.rate)[0] : g[g.length - 1];
+    return tierName(data, b, floor, false) + " 이상 1" + unit;
+  }
+  function pityText(b) {
+    const p = b.pity;
+    if (!p || !isNum(p.count)) return "없음";
+    const t = b.tiers.find((x) => x.id === p.tier);
+    const name = t ? grade(t, false) : p.tier;
+    return name + " 없이 " + p.count + "번째면 " + name;
+  }
+  function tenText(data, b) {
+    const g = guaranteed(b);
+    const sum = g.reduce((s, t) => s + t.rate, 0);
+    return g.map((t) => tierName(data, b, t, true) + " " + pct(t.rate / sum, 3)).join(", ");
+  }
+  function tierRows(data, b) {
+    return b.tiers.map((t) => {
+      if (b.result === "items") return [supplyLabel(data, t), pct(t.rate)];
+      const each = t.count > 0 ? pct(t.rate / t.count, 3) : "-";
+      if (b.result === "skin") return [grade(t, true), pct(t.rate), String(t.count), each, int(t.duplicate_shards || 0), int(t.exchange_shards || 0)];
+      const pool = t.pool === "gacha_only" ? grade(t, false) + "(뽑기로만 얻는 종) " + t.count + "종"
+        : "들판에서 잡을 수 있는 1단계 " + grade(t, true) + " 종 " + t.count + "종";
+      return [grade(t, true), pct(t.rate), pool, each];
+    });
+  }
+  const TIER_HEAD = {
+    monster: ["등급", "확률", "나오는 종", "종 하나의 확률"],
+    skin: ["등급", "확률", "스킨 수", "스킨 하나의 확률", "가진 스킨이 나오면 받는 스킨 조각", "조각으로 바꿀 때 드는 조각"],
+    items: ["내용", "확률"],
+  };
+  function tierHead(data, b, t) {
+    const each = t.count > 0 ? pct(t.rate / t.count, 3) : "-";
+    return grade(t, true) + " " + t.count + "종 (" + (b.result === "skin" ? "스킨" : "종") + "마다 " + each + ")";
+  }
+  function extraSections(data, list, known) {
+    let n = known.length;
+    return list.filter((b) => known.indexOf(b.id) < 0).map((b) => {
+      n += 1;
+      const out = ["<h3>9-" + n + ". " + esc(b.name) + "</h3>", table(TIER_HEAD[b.result], tierRows(data, b))];
+      if (b.result !== "items") {
+        for (const t of b.tiers) {
+          const names = Array.isArray(t.names) && t.names.length ? ": " + esc(t.names.join(", ")) : "";
+          out.push("<p><b>" + esc(tierHead(data, b, t)) + "</b>" + names + "</p>");
+        }
+      }
+      return out.join("\n");
+    }).join("\n");
+  }
+
+  // ---------- 모든 칸 ----------
+
+  function render(data, known) {
+    known = known || [];
+    const slots = {};
+    const text = (key, s) => { slots[key] = s === null || s === undefined ? null : esc(s); };
+    const c = capture(data);
+    if (c) {
+      text("cap.min", pct(c.probability_min, 2));
+      text("cap.max", pct(c.probability_max, 2));
+      text("cap.hp_max", num(1 + c.hp_modifier.coefficient, 2) + "배");
+      slots["cap.formula"] = pre("P = clamp(D × R × H, " + pct(c.probability_min, 2) + ", " + pct(c.probability_max, 2) + ")");
+      slots["cap.hp_formula"] = pre("H = 1 + " + num(c.hp_modifier.coefficient, 4) + " × (1 − HP 비율)^" + num(c.hp_modifier.exponent, 4));
+      const r = c.rarity_modifier;
+      slots["cap.rarity"] = table(["종 등급", "일반", "희귀", "영웅", "전설", "특별"],
+        [["R", times(r.common), times(r.rare), times(r.epic), times(r.legendary), times(r.epic)]]);
+      slots["cap.hp_table"] = table(["남은 HP"].concat(HP_ROWS.map((h) => pct(h, 0))), [["H"].concat(HP_ROWS.map((h) => times(hpMod(c, h))))]);
+      const bases = EXAMPLE_DARTS.map((id) => dart(data, id));
+      if (bases.every(isNum)) {
+        slots["cap.examples"] = table(["상황"].concat(EXAMPLE_DARTS.map((id) => NAMES[id])),
+          EXAMPLES.map(([rarity, ratio, label]) => [label].concat(bases.map((base) => exampleCell(c, base, rarity, ratio)))));
+      }
+      if (isNum(c.spawn_chance_per_wave) && isNum(c.lure_multiplier)) {
+        const on = Math.min(1, c.spawn_chance_per_wave * c.lure_multiplier);
+        text("lure.rates", pct(c.spawn_chance_per_wave) + " → " + pct(on));
+        text("lure.on", pct(on));
+        text("lure.mult", num(c.lure_multiplier, 2) + "배");
+      }
+    }
+    for (const t of (data && Array.isArray(data.tranqs) ? data.tranqs : [])) {
+      if (t && typeof t.id === "string" && isNum(t.base_rate)) text("dart." + t.id, pct(t.base_rate));
+    }
+    const events = (data && Array.isArray(data.events) ? data.events : []).filter((e) => e && isNum(e.spawn_rate) && isNum(e.min_gap_sec));
+    if (events.length) {
+      text("event.rate", Array.from(new Set(events.map((e) => pct(e.spawn_rate)))).join(" · "));
+      text("event.gap", Array.from(new Set(events.map((e) => seconds(e.min_gap_sec)))).join(" · "));
+    }
+
+    const list = banners(data);
+    if (list) {
+      text("gacha.kinds", countWord(list.length) + "(" + list.map((b) => b.name).join(" · ") + ", 9항)");
+      text("gacha.count", countWord(list.length));
+      slots["gacha.summary"] = table(["뽑기", "나오는 것", "1회", "10회", "10회 보장", "천장"],
+        list.map((b) => [b.name, RESULT[b.result]].concat(priceText(b), [guaranteeText(data, b), pityText(b)])));
+      const withTen = list.filter((b) => guaranteed(b).length);
+      slots["gacha.ten"] = table(["뽑기", "열 번째를 다시 뽑을 때의 확률"], withTen.map((b) => [b.name, tenText(data, b)]));
+      const pities = Array.from(new Set(list.filter((b) => b.pity && isNum(b.pity.count)).map((b) => b.pity.count)));
+      if (pities.length) {
+        text("gacha.pity_before", pities.map((n) => n - 1).join(" · "));
+        text("gacha.pity_at", pities.join(" · "));
+      }
+      const off = list.map((b) => round((1 - b.price.ten / (b.price.single * 10)) * 100, 1));
+      text("gacha.discount", off.every((x) => x === off[0])
+        ? list.map((b) => b.name).join(" · ") + " 모두 " + off[0] + "%"
+        : list.map((b, i) => b.name + " " + off[i] + "%").join(" · "));
+      const daily = list.find((b) => isNum(b.price.first_daily_single));
+      if (daily) text("gacha.first_daily", (CURRENCY[daily.price.currency] || CURRENCY.gem) + " " + int(daily.price.first_daily_single));
+      for (const b of list) {
+        text("gacha.name." + b.id, b.name);
+        slots["gacha.tiers." + b.id] = table(TIER_HEAD[b.result], tierRows(data, b));
+        for (const t of b.tiers) {
+          if (b.result !== "items") text("gacha.head." + b.id + "." + t.id, tierHead(data, b, t));
+          if (t.grants && t.grants.evolution_material && isNum(t.elements) && t.elements > 0) text("gacha.element." + b.id, pct(t.rate / t.elements, 3));
+        }
+        if (b.result === "items" && guaranteed(b).length) {
+          text("gacha.ten_floor." + b.id, guaranteeText(data, b).replace(/ 1개$/, ""));
+          text("gacha.ten_items." + b.id, guaranteed(b).map((t) => supplyLabel(data, t)).join(", "));
+        }
+      }
+      slots["gacha.extra"] = extraSections(data, list, known);
+    }
+
+    const great = data && Array.isArray(data.workshop_great) ? data.workshop_great : null;
+    if (great && great.every((g) => g && typeof g.name === "string" && isNum(g.chance))) {
+      text("great.count", countWord(great.length));
+      slots["great.table"] = table(["만드는 것", "대성공 확률(하나마다)", "대성공하면"], great.map((g) => [g.name, pct(g.chance), g.name + " 1개 더"]));
+    }
+    for (const box of (data && Array.isArray(data.random_boxes) ? data.random_boxes : [])) {
+      if (!box || typeof box.product_id !== "string" || !Array.isArray(box.counts)) continue;
+      if (!box.counts.every((row) => Array.isArray(row) && isNum(row[0]) && isNum(row[1]))) continue;
+      slots["box." + box.product_id] = table([itemName(data, box.item), "확률"], box.counts.map((row) => [row[0] + "개", num(row[1], 4) + "%"]));
+      if (isNum(box.price_amount)) {
+        const limit = { day: "하루", week: "주" }[box.limit_period];
+        text("box." + box.product_id + ".price", (CURRENCY[box.price_currency] || box.price_currency) + " " + int(box.price_amount)
+          + (limit && box.limit_count > 0 ? ", " + limit + " " + box.limit_count + "번" : "") + (box.available === false ? ", 지금은 팔지 않음" : ""));
+      }
+    }
+    if (data && typeof data.server_time === "string") {
+      text("asof", "아래 확률은 서버의 지금 값입니다(" + kst(data.server_time) + " 한국 시각에 읽음)."
+        + (typeof data.changed_at === "string" ? " 운영자가 확률을 마지막으로 바꾼 때는 " + kst(data.changed_at) + "입니다." : ""));
+    }
+    return slots;
+  }
+
+  // ---------- 실행 ----------
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = { render, kst };
+    if (typeof require === "function" && require.main === module) {
+      const known = (process.argv[3] || "").split(",").filter(Boolean);
+      let input = "";
+      process.stdin.on("data", (d) => { input += d; });
+      process.stdin.on("end", () => { process.stdout.write(JSON.stringify(render(JSON.parse(input), known))); });
+    }
+    return;
+  }
+  const script = document.currentScript;
+  const endpoint = script && script.getAttribute("data-endpoint");
+  if (!endpoint) return;
+  function failed() {
+    const el = document.querySelector('[data-live="asof"]');
+    if (el) el.textContent = "서버의 지금 값을 읽지 못해 " + el.getAttribute("data-built") + " 기준 값을 보입니다.";
+  }
+  const control = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = setTimeout(() => control && control.abort(), 8000);
+  fetch(endpoint, { cache: "no-store", signal: control ? control.signal : undefined })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((data) => {
+      clearTimeout(timer);
+      const sections = Array.from(document.querySelectorAll("[data-live-section]"));
+      const known = sections.map((el) => el.getAttribute("data-live-section"));
+      const slots = render(data, known);
+      document.querySelectorAll("[data-live]").forEach((el) => {
+        const html = slots[el.getAttribute("data-live")];
+        if (typeof html === "string") el.innerHTML = html;
+      });
+      const shown = (banners(data) || []).map((b) => b.id);
+      if (banners(data)) sections.forEach((el) => { el.hidden = shown.indexOf(el.getAttribute("data-live-section")) < 0; });
+    })
+    .catch(() => { clearTimeout(timer); failed(); });
+})();
+</script>
 </body></html>
